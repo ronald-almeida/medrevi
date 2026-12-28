@@ -1,3 +1,32 @@
 *{box-sizing:border-box}body{margin:0;background:#0e0e11;color:white;font:16px system-ui}footer{text-align:center;padding:32px;font-size:13px;color:#ccc}footer a,dialog strong,summary{color:#fbceb0}
 dialog{width:min(440px,94vw);padding:26px;background:#19161e;border:1px solid #834996;color:white;border-radius:22px}dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}dialog h2{margin:0 28px 6px 0;font-size:22px}dialog label,details{display:block;margin:14px 0;font-size:14px}dialog input:not([type=checkbox]),textarea{display:block;width:100%;padding:11px;background:#100f14;border:1px solid #65576b;color:white;border-radius:9px;font-size:16px;margin-top:4px}dialog button{cursor:pointer;font:bold 16px system-ui;border:none;background:#fbceb0;color:#16121a;border-radius:12px;padding:14px;width:100%}#fechar{float:right;width:auto;background:none;color:white;padding:0 4px;font-size:25px}dialog p{font-size:13px;color:#ddd}summary{cursor:pointer}details div{max-height:200px;overflow:auto}#qr{width:210px;max-width:100%;display:block;margin:auto;background:white;padding:8px}textarea{margin:14px 0}#aviso{color:#fbceb0}body:has(dialog[open]){overflow:hidden}
 @media(min-width:1040px){body{padding:0 3vw}}
+body{background:radial-gradient(ellipse at 25% 12%,#291948,transparent 55%),#0e0d17;color:#faf9ff;padding:0 5vw 24px}
+header,section{text-align:center;padding:56px 0 40px}header b{letter-spacing:.22em;color:#c3abff;font-size:13px}
+h1{font-size:clamp(34px,5vw,60px);letter-spacing:-.055em;margin:10px 0}p{margin:6px 0;color:#c2bfd4;line-height:1.55}
+main{max-width:1130px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+article{position:relative;border:1px solid #403b54;background:linear-gradient(145deg,#222032,#151421);border-radius:26px;padding:clamp(22px,2.3vw,36px)}
+article:first-child{border:2px solid transparent;background:linear-gradient(145deg,#392564,#191529 65%) padding-box,linear-gradient(135deg,#efcbff,#9651ff 38%,#5924bb 76%,#cc9cff) border-box;box-shadow:0 0 0 5px #994cff25,0 12px 56px #842dff40}
+article:first-child:before{content:"VITALÍCIO";position:absolute;right:24px;top:32px;background:#cfb6ff;color:#271547;font:bold 11px system-ui;letter-spacing:.12em;padding:7px 13px;border-radius:20px}
+svg{color:#d5bdff;background:#a283ff20;border-radius:14px}
+h2{letter-spacing:-.04em;margin:13px 0 0;font-size:clamp(23px,2vw,30px)}
+article p,article div,li{font-size:14px}article div{border-top:1px solid #ffffff22;padding-top:22px;margin-top:24px;color:#beb7ce}
+article strong{font-size:clamp(34px,3.2vw,46px);letter-spacing:-.055em}
+button.r1p__cta,form button,#copiar{width:100%;border:0;border-radius:14px;cursor:pointer;font:700 16px system-ui;padding:15px;background:#e5daff;color:#27144b;margin-top:18px}
+article:first-child button,form button,#copiar{background:linear-gradient(110deg,#9140ed,#6238db);color:white}
+button:hover{filter:brightness(1.13)}button span{float:right}ul{list-style:none;padding:0;margin:22px 0 0}li{padding:6px 0;color:#e1deef}li:before{content:"✓";color:#c7a7ff;margin-right:9px}
+section{max-width:720px;margin:auto}dialog{border-color:#9364e1;background:linear-gradient(155deg,#30214d,#171421 45%);box-shadow:0 16px 90px #0009}
+dialog strong{color:#cebaff;font-size:15px}summary{color:#ccc4db;text-align:center;font-size:12px}dialog input:focus{outline:2px solid #ac81ff}details{margin-bottom:0}#qr{border-radius:16px;padding:14px}
+@media(max-width:920px){main{grid-template-columns:1fr;max-width:480px;gap:28px}header{padding:34px 0}header p{font-size:14px}article strong{font-size:40px}}
+
+body{background:#0e0e11}
+header b,dialog strong,li:before{color:#fbceb0}
+header h1{font-size:clamp(34px,4vw,48px)}
+article{background:#131216;border:1px solid #57316b;border-radius:18px}
+article:first-child{background:linear-gradient(155deg,#25182d,#131216 55%) padding-box,repeating-linear-gradient(45deg,#b152e0 0 4px,#592976 4px 8px) border-box;border:4px solid transparent;box-shadow:0 0 30px #b152e02b;padding:calc(clamp(22px,2.3vw,36px) - 3px)}
+article:first-child:before{background:#33222b;border:1px solid #875f54;color:#fbceb0}
+svg{background:#b152e019;color:#cf8cef}
+article strong+p{color:#fbceb0;font-weight:500}
+button.r1p__cta,article:first-child button,form button,#copiar{background:#fbceb0;color:#18141b;border-radius:12px}
+dialog{background:linear-gradient(150deg,#25192d,#131216 55%);border-color:#834996}
+#total{display:block;line-height:1.5}
