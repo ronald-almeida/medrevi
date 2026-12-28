@@ -1,0 +1,1395 @@
+
+
+#planos-vp.r1p{
+
+  /* ---- DS MedReview 2026 · paleta R1 ---- */
+
+  --p:#B152E0;            /* primária — borda, véu do card, ícones de apoio */
+
+  --a:#FBCEB0;            /* accent — tier, nome, preço, botão, selo, destaque */
+
+  /* a secundária do R1 (#8E4DFF) não entra: na OFT e na Anest ela também
+
+     não tem papel neste componente, e o destaque é feito só com o accent */
+
+  --bg:#0E0E11;
+
+  --texto:#FFFFFF;
+
+  --corpo:#E3E5E8;
+
+  --sutil:rgba(255,255,255,.60);
+
+  --apagado:rgba(255,255,255,.34);
+
+  --fio:rgba(255,255,255,.10);
+
+  --tinta-botao:#081112;
+
+
+
+  --f-tit:'Urbanist',system-ui,-apple-system,'Segoe UI',sans-serif;
+
+  --f-edit:'Lora',Georgia,serif;
+
+  --f-corpo:'Ubuntu Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+
+  --ease:cubic-bezier(.22,1,.36,1);
+
+  --calha:clamp(16px,4vw,48px);
+
+
+
+  position:relative;display:block;width:100%;
+
+  scroll-margin-top:80px;
+
+  padding:clamp(56px,7vw,96px) 0;
+
+  background:var(--bg);color:var(--texto);
+
+  font-family:var(--f-corpo);-webkit-font-smoothing:antialiased;
+
+}
+
+/* A RAIZ E O WRAP também entram no box-sizing. Na primeira versão eu
+
+   escrevi "#planos-vp .r1p__wrap *", que pega os FILHOS do wrap mas não o
+
+   wrap: com max-width 1180 + padding 48 de cada lado em content-box ele
+
+   virava 1276 e gerava 11px de scroll lateral a 1280. Medido. */
+
+#planos-vp,#planos-vp *,#planos-vp *::before,#planos-vp *::after{box-sizing:border-box}
+
+#planos-vp ul{list-style:none;margin:0;padding:0}
+
+#planos-vp a{text-decoration:none}
+
+#planos-vp p{margin:0}
+
+
+
+#planos-vp .r1p__wrap{width:100%;max-width:1180px;margin-inline:auto;padding-inline:var(--calha)}
+
+
+
+/* ============ CABEÇALHO ============ */
+
+/* a logo Med-Review que ficava aqui em cima saiu a seu pedido — com as
+
+   logos de cada plano dentro dos cards, ela virava a terceira marca da
+
+   mesma tela. A regra dela foi junto. */
+
+#planos-vp .r1p__cab{text-align:center;margin-bottom:clamp(30px,4vw,44px)}
+
+
+
+#planos-vp p.r1p__pronto{
+
+  display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 6px;
+
+  font-family:var(--f-tit);font-weight:700;
+
+  font-size:clamp(26px,2.7vw,38px);line-height:1.1;letter-spacing:-.01em;color:var(--texto);
+
+}
+
+#planos-vp .r1p__pronto svg{width:1em;height:1em;flex-shrink:0;color:var(--p);stroke:currentColor;fill:none}
+
+
+
+/* h2 com o ELEMENTO no seletor: tema de WP estiliza h2 e classe pura perde */
+
+#planos-vp h2.r1p__h2{
+
+  margin:0!important;padding:0!important;
+
+  font-family:var(--f-tit)!important;font-weight:700!important;
+
+  font-size:clamp(30px,3.4vw,48px)!important;line-height:1.05!important;
+
+  letter-spacing:-.01em;text-transform:none!important;
+
+  color:var(--texto)!important;-webkit-text-fill-color:var(--texto)!important;
+
+  text-wrap:balance;
+
+}
+
+
+
+/* ============ DOTS (só no carrossel) ============ */
+
+#planos-vp .r1p__dots{display:none}
+
+#planos-vp .r1p__dot{border:0;padding:0;background:none;cursor:pointer}
+
+
+
+/* ============ GRADE — abaixo de 1040 é CARROSSEL ============
+
+   Cada card ocupa 86% da largura útil, então SOBRA UM PEDAÇO do próximo.
+
+   margin negativa + padding = a pista sangra até a borda da tela sem tirar
+
+   o primeiro card da calha. O padding em cima e embaixo não é enfeite:
+
+   overflow-x:auto obriga o overflow-y a virar auto e, sem folga, o selo
+
+   "Mais escolhido" (que sobe 16px pra fora do card) seria CORTADO. */
+
+#planos-vp .r1p__grid{
+
+  display:grid;
+
+  grid-auto-flow:column;
+
+  grid-auto-columns:min(86%,420px);
+
+  gap:14px;
+
+  align-items:stretch;
+
+  margin-inline:calc(var(--calha) * -1);
+
+  padding:22px var(--calha) 16px;
+
+  overflow-x:auto;
+
+  overscroll-behavior-x:contain;
+
+  -webkit-overflow-scrolling:touch;
+
+  scroll-snap-type:x mandatory;
+
+  scroll-padding-inline:var(--calha);
+
+  scrollbar-width:none;
+
+  -ms-overflow-style:none;
+
+}
+
+#planos-vp .r1p__grid::-webkit-scrollbar{display:none}
+
+#planos-vp .r1p__card{scroll-snap-align:start}
+
+
+
+/* ============ CARD ============
+
+   Igual ao das outras três verticais: raio 16, padding 32, borda 1px da
+
+   primária a 20%, véu de 1% a 10% e backdrop-blur 20.
+
+   O GAP É 26, não os 16 do Figma. Aqui a cabeça tem uma linha a mais e o
+
+   preço tem três (âncora, parcela e a pílula de 15% OFF): com 16 as três
+
+   costuras ficam apertadas. Você pediu mais respiro — são +10px em cada
+
+   uma, e o mesmo valor está nas outras três verticais.
+
+   Pra mexer são três lugares: aqui e os dois row-gap do bloco @supports
+
+   (subgrid) lá embaixo — os três têm que bater, senão a costura entre as
+
+   faixas desalinha. */
+
+#planos-vp .r1p__card{
+
+  position:relative;display:flex;flex-direction:column;gap:26px;
+
+  padding:32px;border-radius:16px;
+
+  border:1px solid rgba(177,82,224,.20);
+
+  background:linear-gradient(180deg,rgba(177,82,224,.012) 0%,rgba(177,82,224,.10) 100%);
+
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+
+  transition:border-color .25s var(--ease);
+
+}
+
+@media (hover:hover){
+
+  #planos-vp .r1p__card:hover{border-color:rgba(177,82,224,.45)}
+
+}
+
+
+
+/* ---- destaque: trama diagonal + brilho ----
+
+   A trama é um ANEL POR FORA (::after com máscara xor), não padding extra:
+
+   padding maior empurraria o conteúdo e desalinharia preço e botão. */
+
+#planos-vp .r1p__card--featured{
+
+  border-color:transparent;
+
+  box-shadow:0 0 30px rgba(177,82,224,.30);
+
+}
+
+#planos-vp .r1p__card--featured::after{
+
+  content:"";position:absolute;inset:-8px;border-radius:24px;padding:8px;
+
+  /* trama de um tom só, como na OFT e na Anest */
+
+  background:repeating-linear-gradient(45deg,
+
+      rgba(177,82,224,.60) 0 4px, rgba(177,82,224,.16) 4px 8px);
+
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+
+  -webkit-mask-composite:xor;
+
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+
+  mask-composite:exclude;
+
+  pointer-events:none;
+
+}
+
+
+
+/* ---- selo: o "Badge" cheio do Figma (accent, texto #081112, r8, 6/12,
+
+   Ubuntu Sans 500/12 lh20, sombra 12). Só o card em destaque tem.
+
+   É absolute, então NÃO ocupa faixa da grade — o subgrid segue com 4. ---- */
+
+#planos-vp .r1p__selo{
+
+  position:absolute;top:0;left:50%;transform:translate(-50%,-50%);z-index:3;
+
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+
+  padding:6px 12px;border-radius:8px;border:0;
+
+  background:var(--a);color:var(--tinta-botao);
+
+  font-family:var(--f-corpo);font-size:12px;font-weight:500;line-height:20px;
+
+  box-shadow:0 6px 12px rgba(0,0,0,.45);
+
+}
+
+#planos-vp .r1p__selo svg{width:12px;height:12px;flex-shrink:0;fill:currentColor;stroke:none}
+
+
+
+/* ---- faixa 1: cabeçalho do card ----
+
+   O Figma manda gap 8; aqui é 10, pelo mesmo motivo do gap do card. */
+
+#planos-vp .r1p__card-header{display:flex;flex-direction:column;gap:10px}
+
+#planos-vp h3.r1p__nome{
+
+  margin:0!important;padding:0!important;
+
+  font-family:var(--f-tit)!important;font-weight:700!important;
+
+  /* corpo em clamp, não 30 fixo: "Extensive R1 Vitalício" tem 22
+
+     caracteres e a 1040 — onde as 3 colunas começam — o card tem 244px de
+
+     conteúdo. Com 30px fixo o nome quebrava em duas linhas. */
+
+  font-size:clamp(21px,2.1vw,28px)!important;line-height:1.2!important;
+
+  letter-spacing:-.01em;text-transform:none!important;
+
+  /* nome em BRANCO, como nas outras três */
+
+  color:var(--texto)!important;-webkit-text-fill-color:var(--texto)!important;
+
+  text-wrap:balance;
+
+}
+
+
+
+/* ---- a logo no lugar do nome ----
+
+   O <h3> continua sendo o título do card: a logo vai DENTRO dele e o nome
+
+   do plano é o alt da imagem. As regras de texto acima ficam como estão —
+
+   servem se um dia a logo sair.
+
+
+
+   As três logos têm 165px de altura na origem (536/418/460 × 165), então
+
+   travar a altura aqui faz as três escalarem igual e os três cabeçalhos
+
+   baterem.
+
+
+
+   Tamanho ajustado com você: a primeira versão (46px na tela) dominava o
+
+   cabeçalho depois que a linha de descrição saiu; 33px ficou tímido.
+
+   Este clamp dá ~40px numa tela de 1280.
+
+
+
+   Os !important não são enfeite: praticamente todo tema de WP escreve
+
+   "img{max-width:100%;height:auto}", e isso derrubaria a altura travada.
+
+   Este seletor é bem mais específico que o do tema, então ganha. */
+
+#planos-vp h3.r1p__nome img.r1p__logo{
+
+  display:block;
+
+  /* ALTURA BASE = a do mobile. No carrossel o card tem min(86%,420px) e
+
+     sobra espaco de sobra, mas o clamp de antes era em vw: num celular
+
+     3.1vw da ~12px, entao ele caia no minimo (32px) e a logo ficava
+
+     pequena. Agora o celular tem altura propria e o clamp vale so nas 3
+
+     colunas, onde o card e estreito de verdade. */
+
+  height:56px!important;
+
+  width:auto!important;max-width:100%!important;
+
+  object-fit:contain;
+
+}
+
+@media (min-width:1040px){
+
+  #planos-vp h3.r1p__nome img.r1p__logo{height:clamp(32px,3.1vw,42px)!important}
+
+}
+
+
+
+#planos-vp p.r1p__acesso{
+
+  display:inline-flex;align-items:center;gap:7px;align-self:flex-start;
+
+  font-family:var(--f-corpo);font-weight:500;font-size:14px;line-height:24px;color:var(--texto);
+
+}
+
+#planos-vp .r1p__acesso svg{width:15px;height:15px;flex-shrink:0;stroke:currentColor;fill:none;color:var(--p)}
+
+/* o acesso vitalício é O diferencial do card 1 */
+
+#planos-vp p.r1p__acesso--vital{
+
+  padding:1px 12px;border-radius:999px;
+
+  border:1px solid rgba(251,206,176,.40);background:rgba(251,206,176,.10);
+
+  font-weight:600;color:var(--a);
+
+}
+
+#planos-vp .r1p__acesso--vital svg{color:var(--a)}
+
+
+
+/* ---- faixa 2: preço (gap 4, como no Figma) ---- */
+
+/* ---- a PLACA da campanha ----
+
+   Um selo so, acima do headline e fora dos cards — voce pediu pra voltar
+
+   assim. A versao lado a lado saiu.
+
+   width/height no HTML sao os do ARQUIVO: e deles que o navegador tira a
+
+   proporcao pra reservar o espaco antes de baixar (CLS). Sem lazy aqui:
+
+   ele fica no topo da secao e pode entrar no primeiro scroll. */
+
+#planos-vp img.r1p__placa{
+
+  display:block;margin:0 auto clamp(16px,2.2vw,26px);
+
+  width:clamp(196px,26vw,268px)!important;height:auto!important;
+
+  max-width:100%!important;
+
+}
+
+#planos-vp .r1p__preco{display:flex;flex-direction:column;gap:6px}
+
+#planos-vp p.r1p__preco-ancora{
+
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;
+
+  font-family:var(--f-corpo);font-weight:400;font-size:14px;line-height:24px;color:var(--sutil);
+
+}
+
+#planos-vp .r1p__preco-de{
+
+  color:var(--apagado);text-decoration:line-through;
+
+  text-decoration-thickness:1px;font-weight:400;
+
+}
+
+#planos-vp .r1p__preco-por{color:var(--texto);font-weight:700;font-size:15.5px;text-decoration:none}
+
+#planos-vp .r1p__preco-ou{color:var(--sutil);font-weight:400}
+
+#planos-vp .r1p__preco-par{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap}
+
+#planos-vp p.r1p__preco-linha{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+
+#planos-vp .r1p__preco-pre{
+
+  font-family:var(--f-edit);font-weight:500;font-size:24px;line-height:1.2;
+
+  color:var(--a);opacity:.8;
+
+}
+
+#planos-vp .r1p__preco-valor{
+
+  font-family:var(--f-tit);font-weight:800;font-size:30px;line-height:1.1;
+
+  letter-spacing:-.01em;color:var(--a);
+
+}
+
+#planos-vp p.r1p__preco-avista{
+
+  display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;align-self:flex-start;
+
+  margin-top:6px!important;padding:5px 12px;border-radius:999px;
+
+  border:1px solid var(--fio);background:rgba(255,255,255,.04);
+
+  font-family:var(--f-corpo);font-weight:400;font-size:12.5px;line-height:20px;color:var(--sutil);
+
+}
+
+#planos-vp .r1p__preco-ico{width:14px;height:14px;flex-shrink:0;stroke:currentColor;fill:none;color:var(--p)}
+
+#planos-vp .r1p__preco-avista b.r1p__preco-off{font-weight:700;color:var(--a);letter-spacing:.02em}
+
+#planos-vp .r1p__so-largo{display:inline}
+
+@media (max-width:600px){#planos-vp .r1p__so-largo{display:none}}
+
+
+
+/* ---- faixa 3: botão (40 de altura, raio 12, Ubuntu 500/16) ---- */
+
+#planos-vp .r1p__cta-wrap{display:flex;flex-direction:column}
+
+#planos-vp a.r1p__cta{
+
+  display:flex;align-items:center;justify-content:center;gap:8px;
+
+  width:100%;min-height:44px;padding:8px 16px;border-radius:12px;border:0;
+
+  background:var(--a);color:var(--tinta-botao)!important;
+
+  -webkit-text-fill-color:var(--tinta-botao)!important;
+
+  font-family:var(--f-corpo);font-weight:500;font-size:16px;line-height:24px;
+
+  text-align:center;cursor:pointer;
+
+  transition:filter .22s var(--ease);
+
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+
+}
+
+#planos-vp .r1p__cta svg{width:16px;height:16px;flex-shrink:0;stroke:currentColor;fill:none;transition:transform .22s var(--ease)}
+
+@media (hover:hover){
+
+  #planos-vp .r1p__cta:hover{filter:brightness(1.06)}
+
+  #planos-vp .r1p__cta:hover svg{transform:translateX(3px)}
+
+}
+
+#planos-vp .r1p__cta:active{filter:brightness(.97)}
+
+#planos-vp .r1p__cta:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+
+#planos-vp .r1p__cta[aria-disabled="true"]{cursor:not-allowed;filter:grayscale(.5) brightness(.8)}
+
+#planos-vp p.r1p__seguro{
+
+  display:flex;align-items:center;justify-content:center;gap:7px;
+
+  margin-top:10px!important;
+
+  font-family:var(--f-corpo);font-weight:400;font-size:12.5px;line-height:20px;color:var(--sutil);
+
+}
+
+#planos-vp .r1p__seguro svg{width:13px;height:13px;flex-shrink:0;stroke:currentColor;fill:none;color:var(--p)}
+
+
+
+/* ---- faixa 4: bullets ---- */
+
+#planos-vp .r1p__feats{display:flex;flex-direction:column}
+
+#planos-vp li.r1p__grupo{
+
+  margin:8px 0 0!important;padding:0;list-style:none;
+
+  /* 11px com tracking .08em, nao 12/.12: o rotulo e uma linha so e
+
+     precisa caber inteiro na coluna mais estreita. Com 12/.12 o
+
+     "INCLUSO NOS TRES COMBOS" pedia 206px e a coluna da OFT a 1200
+
+     tem 196 — ele quebrava em duas linhas. Medido. */
+
+  font-family:var(--f-corpo);font-size:11px;font-weight:600;
+
+  letter-spacing:.08em;text-transform:uppercase;/* no accent da vertical, a seu pedido: ele marca onde comeca
+
+     o bloco do que todo mundo leva */
+
+  color:var(--a);-webkit-text-fill-color:var(--a);
+
+}
+
+#planos-vp .r1p__feature{
+
+  position:relative;
+
+  display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:start;
+
+  padding:8px 0;
+
+  font-family:var(--f-corpo);font-size:14px;line-height:24px;font-weight:400;color:var(--corpo);
+
+}
+
+/* icone do INCLUSO em --corpo, nao --sutil: com --sutil ele ficava perto
+
+   demais do --apagado do riscado e a leitura de relance nao distinguia */
+
+#planos-vp .r1p__ico{width:20px;height:20px;margin-top:2px;flex-shrink:0;stroke:currentColor;fill:none;color:var(--corpo)}
+
+/* riscado vai no SPAN, nunca no <li>: text-decoration em ancestral pinta
+
+   todos os descendentes e o filho não consegue desligar */
+
+#planos-vp .r1p__feature--off{color:var(--apagado)}
+
+/* o riscado ganha o X (no HTML) e a cor apagada — mas SEM opacidade extra
+
+   por cima: com opacity:.55 em cima de --apagado o icone sumia */
+
+#planos-vp .r1p__feature--off .r1p__ico{color:var(--apagado)}
+
+#planos-vp .r1p__feature--off > span{
+
+  text-decoration:line-through;text-decoration-thickness:1px;
+
+}
+
+
+
+/* ---- sub-itens de um bullet (só o Fluency tem) ----
+
+   É um <ul> de verdade dentro do <li>, e não spans empilhados: uma lista
+
+   dentro de outra é o que o leitor de tela precisa ouvir. O <li> pai é
+
+   grid de "20px 1fr", então a sublista cai na linha de baixo e precisa do
+
+   grid-column:2 pra ficar debaixo do TEXTO, não debaixo do ícone.
+
+   A cor é DECLARADA aqui, não herdada: no bullet destacado o <li> está no
+
+   accent, e sem esta linha os sub-itens sairiam em accent também e
+
+   brigariam com a linha principal. O -webkit-text-fill-color pelo mesmo
+
+   motivo do prefixo LUX-BAG: a trava de estilo escreve essa propriedade
+
+   com !important no <li> e ela é herdada. */
+
+#planos-vp ul.r1p__subs{
+
+  grid-column:2;margin:3px 0 0;padding:0;list-style:none;
+
+  display:flex;flex-direction:column;gap:2px;
+
+}
+
+#planos-vp li.r1p__sub{
+
+  position:relative;margin:0;padding:0 0 0 14px;list-style:none;
+
+  font-size:13px;line-height:20px;
+
+  color:var(--sutil);-webkit-text-fill-color:var(--sutil);
+
+}
+
+/* o travessão é decorativo: fica no ::before pra não entrar no copiar/colar
+
+   nem ser lido em voz alta antes de cada sub-item */
+
+#planos-vp li.r1p__sub::before{content:"–";position:absolute;left:2px}
+
+#planos-vp .r1p__feature--off li.r1p__sub{
+
+  color:var(--apagado);-webkit-text-fill-color:var(--apagado);
+
+}
+
+/* aqui precisa de regra própria: o risco do bullet é ".r1p__feature--off >
+
+   span", filho DIRETO, então não alcança os spans dos sub-itens */
+
+#planos-vp .r1p__feature--off li.r1p__sub > span{
+
+  text-decoration:line-through;text-decoration-thickness:1px;
+
+}
+
+/* bullet destacado: estrela cheia no accent e a linha no accent — nada
+
+   mais. A versão anterior tinha uma faixa tingida com barra à esquerda,
+
+   herdada do R1 antigo; nas outras três verticais o destaque é só isto. */
+
+#planos-vp .r1p__feature--strong{color:var(--a)}
+
+#planos-vp .r1p__feature--strong .r1p__ico{fill:var(--a);stroke:none;color:var(--a)}
+
+
+
+/* ---- o BLOCO dos bullets destacados ----
+
+   Só a cor não estava dando destaque suficiente. Agora eles ganham um
+
+   fundo tingido no accent e uma barra na esquerda — o mesmo recurso do
+
+   R1 antigo, que agrupava os itens num bloco.
+
+
+
+   O truque de virar UM bloco só: os <li> destacados são vizinhos e o
+
+   fundo deles encosta um no outro. Aí o primeiro da sequência arredonda
+
+   em cima e o último embaixo, e a emenda do meio some. Por isso os
+
+   seletores de vizinhança abaixo, e não uma <div> no HTML — a sequência
+
+   muda de card pra card (às vezes são dois blocos separados).
+
+
+
+   margin-inline negativa com padding igual: o texto não sai do lugar,
+
+   quem cresce é só o fundo, que sangra até a borda do conteúdo do card. */
+
+#planos-vp .r1p__feature--strong{
+
+  position:relative;
+
+  margin-inline:-10px;padding-inline:10px;
+
+  background:rgba(255,255,255,.05);
+
+  background:color-mix(in srgb,var(--a) 9%,transparent);
+
+  box-shadow:inset 2px 0 0 var(--a);
+
+}
+
+/* primeiro da sequência: arredonda em cima e ganha um respiro */
+
+#planos-vp :not(.r1p__feature--strong) + .r1p__feature--strong,
+
+#planos-vp .r1p__feature--strong:first-child{
+
+  border-top-left-radius:10px;border-top-right-radius:10px;
+
+  padding-top:12px;
+
+}
+
+/* último da sequência: arredonda embaixo */
+
+#planos-vp .r1p__feature--strong:last-child{
+
+  border-bottom-left-radius:10px;border-bottom-right-radius:10px;
+
+  padding-bottom:12px;
+
+}
+
+@supports selector(:has(*)){
+
+  #planos-vp .r1p__feature--strong:has(+ :not(.r1p__feature--strong)){
+
+    border-bottom-left-radius:10px;border-bottom-right-radius:10px;
+
+    padding-bottom:12px;
+
+  }
+
+}
+
+
+
+
+
+/* ---- o selo da BAG ----
+
+   Era só um texto em negrito no accent. Virou uma CAIXINHA: borda e fundo
+
+   tingidos no accent da vertical, caixa alta, corpo menor. A ideia é o
+
+   olho bater nele antes de ler a linha.
+
+
+
+   Por que color-mix e não um rgba() fixo: a regra é a mesma nas quatro
+
+   verticais e cada uma tem um accent diferente. As duas linhas neutras
+
+   antes dele são o plano B pra navegador que não tem color-mix (anterior
+
+   a 2023) — ali o selo sai cinza, mas continua sendo uma caixinha.
+
+
+
+   O selo fica DENTRO do <span> do bullet de propósito: assim, quando a
+
+   linha é riscada, o risco passa por cima dele junto. */
+
+#planos-vp .r1p__bag{
+
+  display:inline-block;
+
+  /* line-height travado: sem isto a caixinha herda os 24px da linha e
+
+     empurra a altura do bullet inteiro. margin menor porque agora tem
+
+     um espaco de verdade no HTML entre o selo e o texto */
+
+  margin-right:3px;padding:1px 7px;border-radius:6px;line-height:1.5;
+
+  border:1px solid rgba(255,255,255,.20);
+
+  background:rgba(255,255,255,.07);
+
+  border-color:color-mix(in srgb,var(--a) 48%,transparent);
+
+  background:color-mix(in srgb,var(--a) 13%,transparent);
+
+  font-weight:700;font-style:normal;font-size:.74em;
+
+  letter-spacing:.07em;text-transform:uppercase;
+
+  color:var(--a);-webkit-text-fill-color:var(--a);
+
+  vertical-align:.08em;
+
+}
+
+/* na linha riscada o selo perde a caixa: um retângulo aceso numa linha
+
+   apagada puxa a atenção pro item que o combo NÃO tem */
+
+#planos-vp .r1p__feature--off .r1p__bag{
+
+  border-color:transparent;background:transparent;padding:0;
+
+  color:inherit;-webkit-text-fill-color:currentColor;
+
+}
+
+
+
+#planos-vp .r1p__sr{
+
+  position:absolute!important;width:1px;height:1px;overflow:hidden;
+
+  clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0;margin:-1px;
+
+}
+
+
+
+/* ============ ≥ 1040px : as 3 colunas, carrossel desligado ============ */
+
+@media (min-width:1040px){
+
+  #planos-vp .r1p__grid{
+
+    grid-auto-flow:row;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:16px;
+
+    margin-inline:0;
+
+    padding:18px 0 0;
+
+    overflow:visible;
+
+    scroll-snap-type:none;
+
+  }
+
+  #planos-vp .r1p__card{scroll-snap-align:none}
+
+}
+
+
+
+/* ============ alinhamento das faixas =====================================
+
+   cabeçalho / preço / CTA / bullets viram 4 FAIXAS da grade e cada card usa
+
+   subgrid, então preço e botão ficam na MESMA altura nos 3 cards mesmo com
+
+   subtítulos de tamanhos diferentes. Fora do @supports vale o flex de cima.
+
+   Só em 3 colunas: no carrossel não há o que alinhar. */
+
+@supports (grid-template-rows:subgrid){
+
+  @media (min-width:1040px){
+
+    /* 24 nos dois: no subgrid a costura entre as faixas é o row-gap da
+
+       grade, então ele precisa bater com o gap do card do flex */
+
+    #planos-vp .r1p__grid{row-gap:26px}
+
+    #planos-vp .r1p__card{
+
+      display:grid;grid-template-rows:subgrid;grid-row: span 6;row-gap:26px;
+
+    }
+
+  }
+
+}
+
+
+
+/* ============ CARROSSEL: dots ============ */
+
+@media (max-width:1039px){
+
+  #planos-vp .r1p__dots{
+
+    display:flex;justify-content:center;align-items:center;gap:8px;
+
+    margin:0 0 4px;
+
+  }
+
+  #planos-vp .r1p__dot{
+
+    width:8px;height:8px;border-radius:999px;
+
+    background:var(--fio);
+
+    transition:width .25s var(--ease),background .25s var(--ease);
+
+  }
+
+  #planos-vp .r1p__dot[aria-selected="true"]{width:24px;background:var(--a)}
+
+  #planos-vp .r1p__dot:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+
+}
+
+
+
+/* ============ animação de entrada ============
+
+   Fica DENTRO de no-preference de propósito: quem tem reduce-motion ligado
+
+   não recebe a regra e o bloco nasce visível. Se o opacity:0 estivesse no
+
+   estado base, esse usuário veria a seção em branco. */
+
+@media (prefers-reduced-motion:no-preference){
+
+  @keyframes r1pSobe{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  #planos-vp .r1p__cab{animation:r1pSobe .6s var(--ease) both}
+
+  #planos-vp .r1p__card:nth-child(1){animation:r1pSobe .6s var(--ease) .08s both}
+
+  #planos-vp .r1p__card:nth-child(2){animation:r1pSobe .6s var(--ease) .16s both}
+
+  #planos-vp .r1p__card:nth-child(3){animation:r1pSobe .6s var(--ease) .24s both}
+
+}
+
+
+
+/* ---- os cursos em CHIP, e o chip abre a explicação ----
+
+   Sem JS de propósito: <input type=checkbox> escondido + <label>. O
+
+   delay-JS do WP Rocket engole clique tratado em JS; com checkbox quem
+
+   resolve é o navegador. O input fica escondido pelo padrão
+
+   visually-hidden (não por opacity), então continua focável pelo teclado.
+
+
+
+   A explicação abre numa linha inteira ABAIXO da fileira (order:2 +
+
+   flex-basis:100%), então abrir um chip não empurra os outros de lado. */
+
+#planos-vp .r1p__cursos{display:flex;flex-direction:column;gap:8px}
+
+#planos-vp p.r1p__cursos-tit{
+
+  font-family:var(--f-corpo);font-size:13px;font-weight:500;line-height:20px;
+
+  color:var(--sutil);
+
+}
+
+#planos-vp .r1p__chips{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}
+
+/* o invólucro some da caixa: o chip e a explicação viram itens da MESMA
+
+   fileira, e é isso que deixa o order funcionar entre chips de pais
+
+   diferentes */
+
+#planos-vp .r1p__curso{display:contents}
+
+#planos-vp .r1p__exp{
+
+  position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;
+
+  overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;
+
+}
+
+#planos-vp .r1p__chip-c{
+
+  order:1;
+
+  display:inline-flex;align-items:center;gap:6px;
+
+  padding:5px 11px;border-radius:999px;
+
+  border:1px solid rgba(255,255,255,.18);background:transparent;
+
+  font-family:var(--f-corpo);font-size:13px;font-weight:500;line-height:20px;
+
+  color:var(--corpo);
+
+  cursor:pointer;-webkit-user-select:none;user-select:none;
+
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+
+}
+
+#planos-vp .r1p__chip-c--tem{
+
+  border-color:color-mix(in srgb,var(--a) 55%,transparent);
+
+  background:color-mix(in srgb,var(--a) 12%,transparent);
+
+  color:var(--a);
+
+}
+
+#planos-vp .r1p__chip-c--nao{color:var(--apagado);border-color:rgba(255,255,255,.12)}
+
+#planos-vp .r1p__chip-c--nao .r1p__chip-txt{text-decoration:line-through;text-decoration-thickness:1px}
+
+/* o sinal de "abre": um + que vira × quando está aberto */
+
+#planos-vp .r1p__mais{width:11px;height:11px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+
+#planos-vp .r1p__exp:checked + .r1p__chip-c .r1p__mais{transform:rotate(45deg)}
+
+#planos-vp .r1p__exp:focus-visible + .r1p__chip-c{outline:2px solid var(--a);outline-offset:2px}
+
+/* a explicação: escondida até o chip ser clicado */
+
+#planos-vp .r1p__curso-txt{
+
+  order:2;flex-basis:100%;display:none;
+
+  margin:0;padding:8px 11px;border-radius:8px;
+
+  background:rgba(255,255,255,.05);
+
+  font-family:var(--f-corpo);font-size:12.5px;line-height:18px;color:var(--sutil);
+
+}
+
+#planos-vp .r1p__exp:checked ~ .r1p__curso-txt{display:block}
+
+@media (prefers-reduced-motion:no-preference){
+
+  #planos-vp .r1p__chip-c{transition:border-color .18s var(--ease),background .18s var(--ease),color .18s var(--ease)}
+
+  #planos-vp .r1p__mais{transition:transform .18s var(--ease)}
+
+}
+
+@media (hover:hover){
+
+  #planos-vp .r1p__chip-c:hover{border-color:color-mix(in srgb,var(--a) 45%,transparent)}
+
+}
+
+
+#planos-vp .r1p__card{overflow:visible}
+#planos-vp .r1p__card>.mr-bn-selo{position:absolute;top:-58px;right:-40px;width:100px;height:auto;z-index:10;pointer-events:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+@media(max-width:767px){#planos-vp .r1p__card>.mr-bn-selo{width:78px;top:-44px;right:-20px}}
+
+#planos-vp .r1p__consultor{display:block;text-align:center;margin-top:12px;font-family:var(--f-corpo);font-size:13.5px;font-weight:600;line-height:1.3;color:var(--a)!important;-webkit-text-fill-color:var(--a)!important;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+@media (hover:hover){#planos-vp .r1p__consultor:hover{filter:brightness(1.12)}}
+
+@supports (grid-template-rows:subgrid){@media (min-width:1040px){#planos-vp .r1p__card{grid-row:span 5!important}}}
+
+#planos-vp .mrv2__selo--vazio{display:none!important}
+@media (min-width:1040px){#planos-vp .mrv2__selo{position:static!important;margin:0 0 10px!important;align-self:flex-start;width:fit-content;max-width:100%;box-sizing:border-box}#planos-vp .mrv2__selo--vazio{display:inline-block!important;visibility:hidden}}
+
+/*mrv2 — override da v2 do selfcheckout. Nao edita o CSS do componente:
+  entra depois e so vence onde precisa. Escopo preso em #planos-vp. */
+#planos-vp .mrv2__preco{display:flex;flex-direction:column;gap:4px;min-height:104px;
+  justify-content:flex-end}
+#planos-vp .mrv2__de{margin:0;font:600 14px/1.25 var(--f-corpo,inherit);
+  color:var(--apagado,rgba(255,255,255,.40))}
+#planos-vp .mrv2__de s{text-decoration:line-through;text-decoration-thickness:1.5px}
+/*24/11: "De R$ X por R$ Y" numa linha so (a fonte acompanha a largura do card) e risco vermelho */
+#planos-vp .mrv2__preco{container-type:inline-size}
+#planos-vp .mrv2__de{white-space:nowrap;font-size:min(14px,calc(100cqi / 17.2))!important}
+#planos-vp .mrv2__de s{text-decoration-color:rgba(255,99,99,.7)!important;text-decoration-thickness:1px!important}   /* 24/11: risco mais leve (pedido dele) */
+#planos-vp .mrv2__cheio{font-weight:700;color:var(--corpo,#E3E5E8)}
+/*headline "Escolha sua oferta" numa linha so: o componente ja tem
+  clamp(30px,3.4vw,48px) com !important, entao o teto por largura de tela
+  entra junto no min() — sem isso ele quebraria em duas linhas no celular */
+#planos-vp h2.r1p__h2,#planos-vp h2.r1p__titulo{white-space:nowrap!important;
+  font-size:min(clamp(30px,3.4vw,48px),11vw)!important;
+  text-wrap:nowrap}
+#planos-vp .mrv2__linha{margin:0;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+#planos-vp .mrv2__pre{font:500 15px/1 var(--f-edit,inherit);color:var(--a);opacity:.85}
+#planos-vp .mrv2__valor{font:800 clamp(27px,7.4vw,32px)/1 var(--f-tit,inherit);color:var(--a);
+  letter-spacing:-.01em}
+#planos-vp .mrv2__avista{margin:2px 0 0;display:inline-flex;align-items:center;
+  gap:5px;flex-wrap:nowrap;white-space:nowrap;width:max-content;max-width:100%;
+  padding:4px 10px;border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--a) 34%,transparent);
+  background:color-mix(in srgb,var(--a) 8%,transparent);
+  font:500 clamp(10.5px,3.05vw,12px)/1.3 var(--f-corpo,inherit);
+  color:var(--corpo,#E3E5E8)}
+#planos-vp .mrv2__avista b{font-weight:800;color:var(--a);-webkit-text-fill-color:var(--a)}
+#planos-vp .mrv2__ico{flex:none;width:14px;height:14px;color:var(--a)}
+
+/*ponto 8+15: o preenchimento cheio no accent fica SO no botao de compra.
+  O que nao e botao perde pilula, borda e fundo. */
+#planos-vp .r1p__acesso--vital,#planos-vp p.r1p__acesso--vital{border:0!important;
+  background:none!important;padding:0!important;border-radius:0!important}
+#planos-vp .r1p__selo,#planos-vp .r1p__fita{display:none!important}
+#planos-vp .mrv2__selo{margin:0 0 14px;display:inline-block;max-width:100%;
+  padding:3px 10px;border-radius:7px;text-align:left;
+  border:1px solid color-mix(in srgb,var(--a) 34%,transparent);
+  background:color-mix(in srgb,var(--a) 7%,transparent);
+  font:600 10.5px/1.45 var(--f-corpo,inherit);color:var(--a);
+  -webkit-text-fill-color:var(--a);letter-spacing:.01em}
+#planos-vp .mrv2__selo svg{width:11px;height:11px;opacity:.85;vertical-align:-1.5px;margin-right:4px}
+#planos-vp .mrv2__selo b{color:var(--a);-webkit-text-fill-color:var(--a);font-weight:800}
+
+/*ponto 13: o "compra segura Hotmart" sai; a garantia entra no lugar */
+#planos-vp .r1p__seguro{display:none!important}
+
+/*ponto 5: consultor e HIPERLINK logo abaixo do CTA — sem cara de botao,
+  pra nao competir com o CTA nem se confundir com os chips de curso */
+/*24/11: link + garantia num bloco so, 12px abaixo do CTA (o gap do card e 26px) e 6px entre eles */
+#planos-vp .mrv2__acao2{margin-top:-14px!important;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+#planos-vp .mrv2__consultor{display:block!important;width:100%;box-sizing:border-box;
+  text-align:center;margin:0!important;padding:4px 2px;border:0;background:none;
+  font:600 13px/1.3 var(--f-corpo,inherit);color:var(--a)!important;
+  -webkit-text-fill-color:var(--a);
+  text-decoration:underline!important;text-underline-offset:3px}
+@media (hover:hover){#planos-vp .mrv2__consultor:hover{filter:brightness(1.15)}}
+
+/*garantia: so a frase, logo abaixo do link do consultor */
+#planos-vp .mrv2__garantia{margin:0!important;display:flex;align-items:center;
+  justify-content:center;gap:6px;text-align:center;
+  font:500 12.5px/1.3 var(--f-corpo,inherit);color:var(--sutil,rgba(255,255,255,.62))}
+#planos-vp .mrv2__garantia .mrv2__ico{width:14px;height:14px;margin:0;color:var(--p,var(--a))}
+
+/*os chips de curso ficam mais leves: eram pesados que nem botao */
+#planos-vp .r1p__chip-c{font-size:12px!important;font-weight:500!important;
+  padding:3px 9px!important;border-width:1px!important}
+#planos-vp .r1p__chip-c--tem{background:transparent!important;
+  border-color:color-mix(in srgb,var(--a) 30%,transparent)!important;
+  color:color-mix(in srgb,var(--a) 80%,var(--corpo,#E3E5E8))!important;
+  -webkit-text-fill-color:color-mix(in srgb,var(--a) 80%,var(--corpo,#E3E5E8))!important}
+#planos-vp .r1p__chip-c svg,#planos-vp .r1p__mais{width:10px;height:10px;opacity:.65}
+#planos-vp .r1p__cursos-tit{opacity:.8}
+
+/*ponto 6: os itens comuns alem dos 3 primeiros */
+#planos-vp li.mrv2__oculto{display:none}
+#planos-vp .mrv2__ctl{list-style:none;margin:6px 0 2px;padding:0}
+#planos-vp .mrv2__exp{position:absolute;width:1px;height:1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap}
+#planos-vp .mrv2__ver{display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+  padding:5px 2px;font:600 13px/1.3 var(--f-corpo,inherit);color:var(--a);
+  text-decoration:underline;text-underline-offset:3px;min-height:34px}
+#planos-vp .mrv2__ver svg{width:15px;height:15px;transition:transform .2s ease}
+#planos-vp .mrv2__ver-fecha{display:none}
+#planos-vp .mrv2__ctl:has(.mrv2__exp:checked) ~ li.mrv2__oculto{display:flex}
+#planos-vp .mrv2__ctl:has(.mrv2__exp:checked) .mrv2__ver-abre{display:none}
+#planos-vp .mrv2__ctl:has(.mrv2__exp:checked) .mrv2__ver-fecha{display:inline}
+#planos-vp .mrv2__ctl:has(.mrv2__exp:checked) .mrv2__ver svg{transform:rotate(180deg)}
+/* navegador sem :has() mostra tudo, nunca esconde conteudo */
+@supports not (selector(:has(*))){
+  #planos-vp li.mrv2__oculto{display:flex}
+  #planos-vp .mrv2__ctl{display:none}
+}
+
+/*ponto 1: o chip da bag agora e botao de verdade */
+#planos-vp .mrv2__bagbtn{display:inline-flex;align-items:center;gap:5px;cursor:pointer;
+  font:inherit;color:inherit;-webkit-text-fill-color:inherit;appearance:none;
+  -webkit-appearance:none}
+#planos-vp .mrv2__bagbtn .mrv2__lupa{width:12px;height:12px;flex:none;opacity:.8}
+@media (hover:hover){#planos-vp .mrv2__bagbtn:hover{filter:brightness(1.18)}}
+
+/*ponto 12: a linha do sorteio */
+#planos-vp .mrv2__li-sorteio{list-style:none;margin:12px 0 9px;padding:0}
+#planos-vp [data-so]{display:none!important}
+html[data-mrfase=ps5] #planos-vp [data-so=ps5],html[data-mrfase=mac] #planos-vp [data-so=mac]{display:block!important}
+#planos-vp .mrv2__sort{display:flex;align-items:center;gap:7px;
+  padding:7px 10px;border-radius:9px;
+  border:1px dashed color-mix(in srgb,var(--p,var(--a)) 55%,transparent);
+  background:color-mix(in srgb,var(--p,var(--a)) 9%,transparent);
+  font:600 12.5px/1.25 var(--f-corpo,inherit);color:var(--corpo,#E3E5E8)!important;
+  -webkit-text-fill-color:var(--corpo,#E3E5E8)}
+/*24/11: 2 linhas fixas — a fonte de cada linha cai com a largura do card (cqi) pra nunca quebrar */
+#planos-vp .mrv2__sort-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;container-type:inline-size}
+#planos-vp .mrv2__sort-l1{display:block;white-space:nowrap;font-size:min(12.5px,calc(100cqi / 17))}
+#planos-vp .mrv2__sort-l2{display:block;white-space:nowrap;font-weight:400;font-size:min(11px,calc(100cqi / 19));
+  color:color-mix(in srgb,var(--corpo,#E3E5E8) 72%,transparent)!important;
+  -webkit-text-fill-color:color-mix(in srgb,var(--corpo,#E3E5E8) 72%,transparent)}
+#planos-vp .mrv2__sort-l2 a{font-weight:600;color:var(--p,var(--a))!important;-webkit-text-fill-color:var(--p,var(--a));
+  text-decoration:underline!important;text-underline-offset:2px;text-decoration-thickness:1px}
+@media (hover:hover){#planos-vp .mrv2__sort-l2 a:hover{filter:brightness(1.2)}}
+#planos-vp .mrv2__li-sorteio b{color:var(--p,var(--a));-webkit-text-fill-color:var(--p,var(--a))}
+#planos-vp .mrv2__li-sorteio .mrv2__ico{width:14px;height:14px;flex:none;color:var(--p,var(--a))}
+@media (max-width:360px){#planos-vp .mrv2__sort{padding:6px 8px}#planos-vp .mrv2__sort .mrv2__ico{display:none}}
+
+/*ponto 14: indicador escrito do carrossel, no lugar das bolinhas de 6px */
+#planos-vp .mrv2__nav{display:none}
+@media (max-width:1039px){
+  #planos-vp .mrv2__nav{display:flex;align-items:center;justify-content:center;
+    gap:7px;flex-wrap:wrap;row-gap:2px;box-sizing:border-box;text-align:center;
+    margin:12px auto 0;padding:6px 13px;border-radius:14px;
+    width:max-content;max-width:calc(100% - 28px);
+    border:1px solid var(--fio,rgba(255,255,255,.12));
+    font:600 12px/1.25 var(--f-corpo,inherit);color:var(--sutil,rgba(255,255,255,.65))}
+  #planos-vp .mrv2__nav b{color:var(--a);-webkit-text-fill-color:var(--a)}
+  #planos-vp .mrv2__nav-seta{display:inline-flex;width:14px;height:14px;opacity:.6;
+    align-self:center}
+  #planos-vp .mrv2__nav-prox{opacity:.8}
+  #planos-vp .mrv2__nav-n{white-space:nowrap}
+}
+
+/*ponto 11: o bloco compacto do fim */
+#planos-vp .mrv2__resumo{margin:22px auto 0;max-width:720px;
+  border:1px solid var(--fio,rgba(255,255,255,.12));border-radius:14px;overflow:hidden}
+#planos-vp .mrv2__resumo-tit{margin:0;padding:10px 14px;
+  background:color-mix(in srgb,var(--a) 7%,transparent);
+  border-bottom:1px solid var(--fio,rgba(255,255,255,.12));
+  font:700 12.5px/1.2 var(--f-corpo,inherit);color:var(--corpo,#E3E5E8);
+  letter-spacing:.02em;text-transform:uppercase}
+#planos-vp .mrv2__r{display:flex;align-items:center;gap:10px;padding:9px 14px;
+  border-top:1px solid var(--fio,rgba(255,255,255,.08))}
+#planos-vp .mrv2__r:first-of-type{border-top:0}
+#planos-vp .mrv2__r-nome{flex:1 1 auto;min-width:0;font:600 13.5px/1.25 var(--f-corpo,inherit);
+  color:var(--texto,#fff);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#planos-vp .mrv2__r-preco{flex:none;font:500 12.5px/1 var(--f-corpo,inherit);
+  color:var(--sutil,rgba(255,255,255,.65));white-space:nowrap}
+#planos-vp .mrv2__r-preco b{font:800 15px/1 var(--f-tit,inherit);color:var(--a);
+  -webkit-text-fill-color:var(--a)}
+#planos-vp .mrv2__r-cta{flex:none;display:inline-flex;align-items:center;gap:5px;
+  min-height:38px;padding:8px 13px;border-radius:10px;background:var(--a);
+  color:var(--tinta-botao,#081112)!important;-webkit-text-fill-color:var(--tinta-botao,#081112);
+  font:700 12.5px/1 var(--f-corpo,inherit);text-decoration:none!important}
+#planos-vp .mrv2__r-cta svg{width:13px;height:13px}
+@media (max-width:560px){
+  #planos-vp .mrv2__r{flex-wrap:wrap;row-gap:7px}
+  #planos-vp .mrv2__r-nome{flex:1 1 100%}
+  #planos-vp .mrv2__r-preco{flex:1 1 auto}
+}
+
+/*o selo antigo do sorteio (bloco c3) sai: virou 1 linha + hellobar */
+.c3t,#sorteio-ps5{display:none!important}
+
+/* popup da bag */
+.mrv2__modal[hidden]{display:none!important}
+.mrv2__modal{position:fixed;inset:0;z-index:100050;display:flex;align-items:center;
+  justify-content:center;padding:18px;background:rgba(6,7,10,.78);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+/* cabe numa tela so: o painel e uma coluna flex de altura limitada e a
+   IMAGEM e quem cede espaco (flex:1 + min-height:0). Sem rolagem. */
+.mrv2__painel{position:relative;width:min(560px,100%);max-height:min(88vh,88dvh);
+  display:flex;flex-direction:column;overflow:hidden;
+  border-radius:16px;padding:16px;
+  background:#101219;border:1px solid var(--mrv2-a,#FBCEB0);
+  box-shadow:0 24px 60px rgba(0,0,0,.6);
+  font-family:'Ubuntu Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#E3E5E8}
+.mrv2__x{position:absolute;top:10px;right:10px;width:36px;height:36px;display:flex;
+  align-items:center;justify-content:center;border-radius:50%;cursor:pointer;
+  border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;
+  font-size:18px;line-height:1}
+.mrv2__painel h3{flex:none;margin:0 42px 2px 0;
+  font:800 clamp(16px,4.4vw,19px)/1.2 'Urbanist',system-ui,sans-serif;
+  color:#fff;-webkit-text-fill-color:#fff}
+.mrv2__painel .mrv2__sub{flex:none;margin:0 0 10px;font-size:12.5px;
+  color:rgba(255,255,255,.62)}
+/* flex:0 1 — fica no tamanho natural e SO encolhe se faltar espaco. Com
+   flex:1 a imagem esticava a caixa e sobrava tarja vazia em cima e embaixo. */
+.mrv2__painel img{flex:0 1 auto;min-height:0;display:block;width:100%;height:auto;
+  max-height:100%;align-self:center;
+  object-fit:contain;object-position:center;border-radius:12px;margin:0 0 12px;
+  background:rgba(255,255,255,.04)}
+.mrv2__itens{flex:none;list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.mrv2__itens li{display:flex;gap:8px;align-items:flex-start;
+  font-size:12.5px;line-height:1.3}
+.mrv2__itens svg{flex:none;width:14px;height:14px;margin-top:2px;color:var(--mrv2-a,#FBCEB0)}
+.mrv2__itens b{display:block;color:#fff;-webkit-text-fill-color:#fff;font-weight:700}
+.mrv2__itens span{color:rgba(255,255,255,.62)}
+/* tela baixa: a descricao de cada item sai e fica so o nome */
+@media (max-height:620px){
+  .mrv2__itens li span span{display:none}
+  .mrv2__itens{grid-template-columns:1fr 1fr;gap:6px 14px}
+}
+/* tela larga: imagem a esquerda, lista a direita — sobra altura pros dois */
+@media (min-width:760px) and (min-height:540px){
+  .mrv2__painel{width:min(860px,100%)}
+  .mrv2__painel .mrv2__corpo{flex:1 1 auto;min-height:0;display:grid;
+    grid-template-columns:1.25fr 1fr;gap:18px;align-items:center}
+  .mrv2__painel img{margin:0;max-height:100%}
+  .mrv2__itens li{font-size:13.5px}
+}
+.mrv2__painel .mrv2__corpo{flex:1 1 auto;min-height:0;display:flex;
+  flex-direction:column}
+@media (prefers-reduced-motion:no-preference){
+  .mrv2__painel{animation:mrv2in .22s cubic-bezier(.22,1,.36,1) both}
+  @keyframes mrv2in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+/*mrv2-v3 25/11: destaque so no CTA, economia a vista e "Mais escolhido"; resto neutro*/
+#planos-vp .mrv2__pre{color:rgba(255,255,255,.72)!important;-webkit-text-fill-color:rgba(255,255,255,.72)!important;opacity:1!important}
+#planos-vp .mrv2__valor{color:#fff!important;-webkit-text-fill-color:#fff!important}
+#planos-vp .mrv2__r-preco b{color:#fff!important;-webkit-text-fill-color:#fff!important}
+#planos-vp .mrv2__nav b{color:#fff!important;-webkit-text-fill-color:#fff!important}
+#planos-vp .r1p__acesso--forte,#planos-vp p.r1p__acesso--forte,#planos-vp .r1p__acesso--vital,#planos-vp p.r1p__acesso--vital{
+  color:rgba(255,255,255,.86)!important;-webkit-text-fill-color:rgba(255,255,255,.86)!important}
+#planos-vp .r1p__acesso--forte,#planos-vp p.r1p__acesso--forte{border-color:rgba(255,255,255,.14)!important;background:rgba(255,255,255,.04)!important}
+#planos-vp .mrv2__selo{text-wrap:balance}
+#planos-vp .r1p__acesso svg{color:rgba(255,255,255,.55)!important}
+/*R1: o travaEstilo do componente grava a cor do acesso inline no <p>; o texto de dentro e pintado direto*/
+#planos-vp p.r1p__acesso--vital span,#planos-vp p.r1p__acesso--forte span{color:rgba(255,255,255,.86)!important;-webkit-text-fill-color:rgba(255,255,255,.86)!important}
+#planos-vp .mrv2__consultor{font-weight:400!important;color:rgba(255,255,255,.8)!important;-webkit-text-fill-color:rgba(255,255,255,.8)!important;
+  text-decoration-color:rgba(255,255,255,.32)!important;text-decoration-thickness:1px!important}
+@media (hover:hover){#planos-vp .mrv2__consultor:hover{filter:none;color:#fff!important;-webkit-text-fill-color:#fff!important}}
+/*chips de curso: bem mais suaves (contorno fino neutro, texto cinza claro, sem fundo)*/
+#planos-vp .r1p__chip-c,#planos-vp .r1p__chip-c--tem,#planos-vp .r1p__chip--fixo,#planos-vp .r1p__chip--fixo.r1p__chip--tem{
+  background:transparent!important;border:1px solid rgba(255,255,255,.12)!important;
+  color:rgba(255,255,255,.72)!important;-webkit-text-fill-color:rgba(255,255,255,.72)!important;
+  font-size:12px!important;font-weight:400!important;padding:2px 9px!important;box-shadow:none!important}
+#planos-vp .r1p__chip-c svg,#planos-vp .r1p__chip--fixo svg,#planos-vp .r1p__mais,#planos-vp .r1p__tick{opacity:.5!important;color:currentColor!important;stroke:currentColor!important}
+/*botao de ex-aluno antes dos cards — sutil (25/11): contorno fino neutro, sem fundo de cor, texto leve, UMA linha.
+  A fonte cai com a largura (cqi): texto = 20,27em em Ubuntu Sans 500 (medido); 54px = padding + icone + gap + borda*/
+#planos-vp .mrv2__exaluno{container-type:inline-size;display:flex;justify-content:center;margin:0 auto 26px;padding:0 16px;max-width:100%;box-sizing:border-box}
+@media (min-width:768px){#planos-vp .mrv2__exaluno{margin-bottom:46px}}   /*os selos de % dos cards sobem ~30px acima do card*/
+#planos-vp .mrv2__exaluno-bt{display:inline-flex;align-items:center;justify-content:center;gap:7px;max-width:100%;box-sizing:border-box;
+  padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);
+  font:500 min(14px,calc((100cqi - 56px) / 20.6))/1.3 var(--f-corpo,inherit);white-space:nowrap;
+  color:rgba(255,255,255,.8)!important;-webkit-text-fill-color:rgba(255,255,255,.8)!important;
+  text-decoration:none!important;text-align:center}
+#planos-vp .mrv2__exaluno-bt svg{width:15px;height:15px;flex:none;fill:currentColor;color:var(--p,var(--a));opacity:.85}
+@media (hover:hover){#planos-vp .mrv2__exaluno-bt:hover{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.06);
+  color:#fff!important;-webkit-text-fill-color:#fff!important}}
+/*mrv2-cursos 25/11: cursos = 1o diferencial; chips finos, leve toque da cor, numa linha quando cabe; H2 mais alto*/
+#planos-vp{padding-top:clamp(24px,3.2vw,48px)!important}
+#planos-vp .mrv2__selo{text-wrap:balance}
+/*arte do % no canto do card (mr-bn-selo): pendura ~58px acima e ~30-50px pra dentro do card -> reserva espaco.
+  medido por auditoria 320-1920px (25/11): selo, nome do plano, logo, bolinhas do carrossel e titulo passavam por baixo*/
+#planos-vp{overflow-x:clip}
+#planos-vp .mrv2__selo{max-width:calc(100% - 42px)!important}
+#planos-vp .r1p__logo{max-width:100%!important;height:auto!important}
+@media (max-width:699.98px){
+  #planos-vp .mrv2__selo{max-width:calc(100% - 58px)!important}
+  #planos-vp .r1p__card h3{padding-right:58px!important;box-sizing:border-box}
+}
+@media (min-width:700px) and (max-width:1039.98px){
+  #planos-vp .r1p__card h3{padding-right:42px!important;box-sizing:border-box}
+}
+@media (min-width:700px) and (max-width:1199.98px){
+  #planos-vp .r1p__grade,#planos-vp .r1p__grid{padding-top:64px!important}
+}
+#planos-vp li.mrv2__i-cursos>.r1p__cursos{display:flex;flex-direction:column;gap:6px;margin:0!important;padding:0!important;min-width:0;
+  container-type:inline-size}
+#planos-vp li.mrv2__i-cursos .r1p__cursos-tit{margin:0!important;font-size:inherit!important;line-height:inherit!important;font-weight:inherit!important;
+  color:inherit!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
+#planos-vp li.mrv2__i-cursos .r1p__cursos-tit--acao{color:var(--s,var(--a))!important;-webkit-text-fill-color:var(--s,var(--a))!important;font-weight:600!important}
+#planos-vp li.mrv2__i-cursos--nao{color:var(--apagado)}
+#planos-vp li.mrv2__i-cursos--nao .r1p__cursos-tit{text-decoration:line-through;text-decoration-thickness:1px}
+#planos-vp li.mrv2__i-cursos--nao>svg,#planos-vp li.mrv2__i-cursos--nao>span:first-child{color:var(--apagado)!important}
+/*fileira de chips: tudo em em, fonte = largura / K (K = largura natural medida); piso 10px -> quebra em vez de vazar*/
+#planos-vp li.mrv2__i-cursos .r1p__chips{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:.35em!important;
+  margin:0 0 0 -28px!important;width:calc(100% + 28px)!important;box-sizing:border-box;
+  font-size:clamp(10px,calc((100cqi + 28px - 10px) / var(--k,.01)),12px)!important;line-height:1.5!important;min-width:0}
+#planos-vp li.mrv2__i-cursos .r1p__tick,#planos-vp li.mrv2__i-cursos .r1p__chip svg{display:none!important}
+#planos-vp li.mrv2__i-cursos .r1p__chip-c,#planos-vp li.mrv2__i-cursos .r1p__chip{
+  font-size:1em!important;font-weight:400!important;line-height:1.5!important;padding:.1em .5em!important;gap:.3em!important;
+  white-space:nowrap!important;box-shadow:none!important;margin:0!important;
+  border:1px solid rgba(255,255,255,.14)!important;border-color:color-mix(in srgb,var(--a) 24%,rgba(255,255,255,.1))!important;
+  background:transparent!important;background:color-mix(in srgb,var(--a) 4%,transparent)!important;
+  color:rgba(255,255,255,.8)!important;-webkit-text-fill-color:rgba(255,255,255,.8)!important}
+#planos-vp li.mrv2__i-cursos .r1p__chip-c span,#planos-vp li.mrv2__i-cursos .r1p__chip span{font-size:1em!important}
+#planos-vp li.mrv2__i-cursos .r1p__chip-c svg,#planos-vp li.mrv2__i-cursos .r1p__chip svg{width:.7em!important;height:.7em!important;margin:0!important;
+  flex-shrink:0;opacity:.75!important;color:var(--a)!important;stroke:currentColor!important;fill:none!important}
+@media (hover:hover){#planos-vp li.mrv2__i-cursos .r1p__chip-c:not(.r1p__chip-c--nao):hover,
+  #planos-vp li.mrv2__i-cursos .r1p__chip:not(.r1p__chip--fixo):hover{border-color:color-mix(in srgb,var(--a) 45%,transparent)!important}}
+#planos-vp li.mrv2__i-cursos .r1p__chip-c--nao,#planos-vp li.mrv2__i-cursos .r1p__chip--nao{border-color:rgba(255,255,255,.08)!important;background:transparent!important;
+  color:var(--apagado)!important;-webkit-text-fill-color:var(--apagado)!important}
+#planos-vp li.mrv2__i-cursos .r1p__chip-c--nao svg,#planos-vp li.mrv2__i-cursos .r1p__chip--nao svg{color:currentColor!important;opacity:.6!important}
+#planos-vp li.mrv2__i-cursos .r1p__chip:not(.r1p__chip--fixo){border-color:rgba(255,255,255,.16)!important;background:transparent!important}
+#planos-vp li.mrv2__i-cursos .r1p__opt:checked+.r1p__chip{border-color:color-mix(in srgb,var(--a) 70%,transparent)!important;
+  background:color-mix(in srgb,var(--a) 14%,transparent)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:500!important}
+#planos-vp li.mrv2__i-cursos .r1p__opt:focus-visible+.r1p__chip{outline:2px solid var(--a)!important;outline-offset:2px}
+#planos-vp .r1p__card:has(.r1p__opt:checked~.r1p__opt:checked) li.mrv2__i-cursos .r1p__opt:not(:checked)+.r1p__chip{
+  border-color:rgba(255,255,255,.08)!important;color:var(--apagado)!important;-webkit-text-fill-color:var(--apagado)!important}
