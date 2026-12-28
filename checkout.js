@@ -13,8 +13,6 @@ all('.r1p__cta').forEach((a,i)=>a.onclick=e=>{
  key=crypto.randomUUID()
  $('#titulo').textContent=cards[i].querySelector('.r1p__logo').alt
  $('#total').textContent=cards[i].querySelector('.mrv2__valor').textContent+' Pagamento único à vista via Pix'
- $('#termos').hidden=i!==0
- $('form input[type=checkbox]').required=i===0
  form.reset();form.hidden=false;$('#pix').hidden=true;msg.textContent=''
  modal.showModal()
 })
@@ -28,7 +26,7 @@ form.onsubmit=async e=>{
  submit.disabled=$('#fechar').disabled=true
  msg.textContent='Gerando Pix…'
  try{
- const body=JSON.stringify({...Object.fromEntries(new FormData(form)),plan,key,aceite:$('form input[type=checkbox]').checked})
+ const body=JSON.stringify({...Object.fromEntries(new FormData(form)),plan,key})
  form.inert=true
  const r=await fetch('/api/pix',{method:'POST',headers:{'Content-Type':'application/json'},body})
  if(r.status===400){msg.textContent='Confira o nome completo, e-mail e CPF.';return}
