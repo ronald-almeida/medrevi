@@ -44,7 +44,6 @@ module.exports=async(req,res)=>{
     const data=await r.json()
     console.log('NEXUM_RAW_RESPONSE:', r.status, JSON.stringify(data))
 
-    // Busca os campos mesmo que venham aninhados em data.data ou data.pix
     const payload=data?.data||data?.pix||data
     const code=payload?.qr_code_text||payload?.qr_code||payload?.qrcode||payload?.emv||payload?.copy_paste||payload?.payload||data?.qr_code_text||''
     const rawImage=payload?.qr_code_base64||payload?.qrcode_base64||payload?.qr_code_image||payload?.base64||data?.qr_code_base64||''
@@ -54,7 +53,22 @@ module.exports=async(req,res)=>{
       return fail(502)
     }
 
-    const image=rawImage.replace(/^data:image\/[a-zA-Z0-9+.-]+;base64,/,'')
+    let image=rawImage.replace(/^data:image\/[a-zA-Z0-9+.-]+;base64,/,'')
+
+    // Se a NexumPay não mandou a imagem, gera o QR Code em Base64 automaticamente a partir do code
+    if(!image && code){
+      try{
+        const qrRes=await fetch(`https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=10&data=${encodeURIComponent(code)}`,{
+          signal:AbortSignal.timeout(8000)
+        })
+        if(qrRes.ok){
+          const buf=Buffer.from(await qrRes.arrayBuffer())
+          image=buf.toString('base64')
+        }
+      }catch(qrErr){
+        console.error('QR_FALLBACK_ERROR:',qrErr?.message||qrErr)
+      }
+    }
 
     return res.status(200).json({
       ok:true,
