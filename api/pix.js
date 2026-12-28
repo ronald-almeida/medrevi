@@ -7,11 +7,11 @@ module.exports=async(req,res)=>{
  const fail=n=>res.status(n).json({ok:false})
  if(req.method!=='POST')return fail(405)
  if(req.headers['content-type']?.split(';')[0]!=='application/json')return fail(415)
- const {plan,key,nome,email,cpf}=req.body||{}
+ const {plan,key,nome,email,cpf,aceite}=req.body||{}
  const prices={vitalicio:779.90,lux:597,digital:497}
  if(![plan,key,nome,email,cpf].every(x=>typeof x==='string'&&x.length<=150)
  ||!Object.hasOwn(prices,plan)||!/^([a-f0-9]{8}-[a-f0-9-]{27})$/.test(key)
- )return fail(400)
+ ||(plan==='vitalicio'&&aceite!==true))return fail(400)
  const generatedName=nome.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-'’]/g,' ').trim().replace(/\s+/g,' ')
  const generatedDocument=cpf.replace(/[. -]/g,'')
  if(!validCPF(generatedDocument)||!/^\S+@[^@\s]+\.\S+$/.test(email)||!/^[a-z]+( [a-z]+)+$/i.test(generatedName))return fail(400)
